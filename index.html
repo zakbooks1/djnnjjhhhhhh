@@ -4,10 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Dreamcore Studio</title>
+<title>Dreamcore Composer</title>
 
 <style>
-
 * {
     box-sizing: border-box;
 }
@@ -15,318 +14,184 @@
 body {
     margin: 0;
     min-height: 100vh;
-
     background:
-        radial-gradient(
-            circle at 50% -10%,
-            #55406e,
-            transparent 45%
-        ),
-        radial-gradient(
-            circle at 10% 100%,
-            #211b3c,
-            transparent 45%
-        ),
-        #08070d;
-
+        radial-gradient(circle at 50% -10%, #59446f, transparent 42%),
+        radial-gradient(circle at 0% 100%, #211936, transparent 45%),
+        #08070c;
     color: #eee;
-
-    font-family:
-        Arial,
-        sans-serif;
+    font-family: Arial, sans-serif;
 }
 
 .container {
-    width: min(1250px, 95vw);
+    width: min(1200px, 94vw);
     margin: auto;
-
-    padding:
-        35px
-        0
-        60px;
+    padding: 35px 0 70px;
 }
 
 h1 {
     margin: 0;
-
-    font-size: 42px;
-
     color: #eadfff;
-
+    font-size: 42px;
     letter-spacing: 3px;
-
     text-shadow:
-        0 0 20px #a778c7,
-        0 0 50px #6d4a85;
+        0 0 20px #ad79d0,
+        0 0 50px #704c83;
 }
 
 .subtitle {
-    color: #81788f;
-
-    margin-top: 8px;
-    margin-bottom: 30px;
+    color: #81788d;
+    margin: 8px 0 30px;
 }
-
-/* -------------------------
-   CONTROL BAR
-------------------------- */
 
 .controls {
     display: flex;
-
     flex-wrap: wrap;
-
     gap: 10px;
+    margin-bottom: 22px;
+}
 
-    margin-bottom: 25px;
+button,
+select {
+    border: 0;
+    border-radius: 8px;
+    padding: 12px 18px;
+    color: white;
+    font-weight: bold;
+    background: #211c29;
 }
 
 button {
-    border: 0;
-
-    border-radius: 8px;
-
-    padding:
-        12px
-        20px;
-
-    color: white;
-
-    font-weight: bold;
-
     cursor: pointer;
-
-    transition: .2s;
 }
 
 button:hover {
     transform: translateY(-2px);
 }
 
-.play {
-    background: #9d5ec8;
-
-    box-shadow:
-        0 0 20px
-        rgba(157,94,200,.4);
+.generate {
+    background: #9b5cc8;
+    box-shadow: 0 0 20px rgba(155,92,200,.4);
 }
 
-.generate {
-    background: #5b4770;
+.play {
+    background: #67447c;
 }
 
 .clear {
-    background: #27222f;
+    background: #29232f;
 }
 
 .panel {
     display: flex;
-
     align-items: center;
-
-    gap: 10px;
-
-    padding:
-        10px
-        15px;
-
-    background: #15121c;
-
-    border:
-        1px solid
-        #30283a;
-
+    gap: 8px;
+    background: #15121b;
+    border: 1px solid #30283a;
     border-radius: 8px;
+    padding: 8px 13px;
 }
 
 input[type="range"] {
-    accent-color: #b878dd;
+    accent-color: #b978dc;
 }
 
-/* -------------------------
-   TIMELINE
-------------------------- */
+.song-info {
+    background: #111016;
+    border: 1px solid #30283a;
+    border-radius: 10px;
+    padding: 13px 16px;
+    margin-bottom: 18px;
+    color: #aaa0b4;
+    font-size: 13px;
+}
+
+.song-info span {
+    color: #dfcbed;
+    font-weight: bold;
+}
 
 .timeline {
-    background: #0e0c13;
-
-    border:
-        1px solid
-        #30283a;
-
+    background: #0d0b12;
+    border: 1px solid #30283a;
     border-radius: 14px;
-
-    padding: 18px;
-
+    padding: 15px;
     overflow-x: auto;
-
-    box-shadow:
-        0 20px 60px
-        rgba(0,0,0,.5);
-}
-
-.timeline-header {
-    display: grid;
-
-    grid-template-columns:
-        140px
-        repeat(32, 55px);
-
-    gap: 5px;
-
-    min-width: 1930px;
-
-    margin-bottom: 8px;
-}
-
-.time {
-    color: #655d6e;
-
-    font-size: 10px;
-
-    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5);
 }
 
 .track {
     display: grid;
-
-    grid-template-columns:
-        140px
-        repeat(32, 55px);
-
-    gap: 5px;
-
-    min-width: 1930px;
-
-    margin-bottom: 7px;
+    grid-template-columns: 130px repeat(64, 38px);
+    gap: 4px;
+    min-width: 2640px;
+    margin-bottom: 6px;
 }
 
 .track-name {
     display: flex;
-
     align-items: center;
-
     justify-content: flex-end;
-
-    padding-right: 12px;
-
-    color: #aaa1b4;
-
-    font-size: 12px;
-
+    padding-right: 10px;
+    color: #aaa0b3;
+    font-size: 11px;
     font-weight: bold;
 }
 
 .cell {
-    height: 42px;
-
-    background: #1b1722;
-
-    border:
-        1px solid
-        #302938;
-
-    border-radius: 6px;
-
-    cursor: pointer;
-
-    transition: .15s;
-}
-
-.cell:hover {
-    background: #302337;
-
-    transform: scale(1.03);
+    height: 34px;
+    background: #191620;
+    border: 1px solid #2b2532;
+    border-radius: 5px;
+    transition: .1s;
 }
 
 .cell.active {
-    background:
-        linear-gradient(
-            135deg,
-            #8752aa,
-            #c17ddd
-        );
-
-    box-shadow:
-        0 0 13px
-        rgba(192,125,221,.55);
+    background: linear-gradient(135deg,#8952aa,#c17ddd);
+    box-shadow: 0 0 10px rgba(193,125,221,.55);
 }
 
 .cell.playing {
     border-color: white;
-
     box-shadow:
-        0 0 15px white,
-        0 0 25px #b576d3;
+        0 0 10px white,
+        0 0 20px #b978dc;
 }
-
-/* -------------------------
-   SECTION LABELS
-------------------------- */
 
 .sections {
     display: grid;
-
-    grid-template-columns:
-        repeat(8, 1fr);
-
-    gap: 8px;
-
-    margin-top: 20px;
+    grid-template-columns: repeat(8,1fr);
+    gap: 7px;
+    margin-top: 18px;
 }
 
 .section {
-    background: #17131e;
-
-    border:
-        1px solid
-        #30283a;
-
+    background: #14111a;
+    border: 1px solid #30283a;
     border-radius: 8px;
-
-    padding: 12px;
-
+    padding: 10px 5px;
     text-align: center;
-
-    color: #8f849b;
-
-    font-size: 11px;
+    color: #776d81;
+    font-size: 10px;
 }
 
 .section strong {
     display: block;
-
-    color: #c7b7d3;
-
-    margin-bottom: 4px;
+    color: #c9bad3;
+    margin-bottom: 3px;
 }
 
-/* -------------------------
-   INFO
-------------------------- */
-
-.info {
-    margin-top: 20px;
-
-    color: #68606f;
-
+.status {
     text-align: center;
-
+    color: #68606e;
     font-size: 12px;
+    margin-top: 18px;
 }
 
 @media(max-width:700px) {
-
-    .container {
-        padding-top: 25px;
-    }
-
     h1 {
         font-size: 30px;
     }
-
 }
-
 </style>
 </head>
 
@@ -334,56 +199,55 @@ input[type="range"] {
 
 <div class="container">
 
-<h1>Dreamcore Studio</h1>
+<h1>Dreamcore Composer</h1>
 
 <div class="subtitle">
-    make a memory that never happened
+    generate a song that feels like remembering a place you've never been
 </div>
-
 
 <div class="controls">
 
-    <button
-        class="play"
-        id="play">
-        ▶ Play Song
+    <button class="generate" id="generate">
+        Generate New Dream
     </button>
 
-    <button
-        class="generate"
-        id="generate">
-        Generate Dream
+    <button class="play" id="play">
+        ▶ Play
     </button>
 
-    <button
-        class="clear"
-        id="clear">
+    <button class="clear" id="clear">
         Clear
     </button>
 
+    <div class="panel">
+        Key
+
+        <select id="key">
+            <option value="C">C</option>
+            <option value="D">D</option>
+            <option value="Eb">Eb</option>
+            <option value="F">F</option>
+            <option value="G">G</option>
+            <option value="Bb">Bb</option>
+        </select>
+    </div>
 
     <div class="panel">
-
         BPM
 
         <input
             id="bpm"
             type="range"
-            min="55"
-            max="110"
+            min="58"
+            max="95"
             value="72"
         >
 
-        <span id="bpmText">
-            72
-        </span>
-
+        <span id="bpmText">72</span>
     </div>
 
-
     <div class="panel">
-
-        Master
+        Volume
 
         <input
             id="volume"
@@ -392,221 +256,110 @@ input[type="range"] {
             max="100"
             value="65"
         >
-
     </div>
 
 </div>
 
-
-<!-- =========================
-     TIMELINE
-========================= -->
+<div class="song-info">
+    Key: <span id="keyInfo">C minor</span>
+    &nbsp; | &nbsp;
+    Length: <span id="lengthInfo">~5 minutes</span>
+    &nbsp; | &nbsp;
+    Style: <span>Dreamcore</span>
+</div>
 
 <div class="timeline">
 
-<div class="timeline-header">
-
-<div></div>
-
-<div class="time">0:00</div>
-<div class="time">0:08</div>
-<div class="time">0:16</div>
-<div class="time">0:24</div>
-<div class="time">0:32</div>
-<div class="time">0:40</div>
-<div class="time">0:48</div>
-<div class="time">0:56</div>
-
-<div class="time">1:04</div>
-<div class="time">1:12</div>
-<div class="time">1:20</div>
-<div class="time">1:28</div>
-<div class="time">1:36</div>
-<div class="time">1:44</div>
-<div class="time">1:52</div>
-<div class="time">2:00</div>
-
-<div class="time">2:08</div>
-<div class="time">2:16</div>
-<div class="time">2:24</div>
-<div class="time">2:32</div>
-<div class="time">2:40</div>
-<div class="time">2:48</div>
-<div class="time">2:56</div>
-<div class="time">3:04</div>
-
-<div class="time">3:12</div>
-<div class="time">3:20</div>
-<div class="time">3:28</div>
-<div class="time">3:36</div>
-<div class="time">3:44</div>
-<div class="time">3:52</div>
-<div class="time">4:00</div>
-
-</div>
-
-
-<!-- PAD -->
-
-<div
-class="track"
-data-type="pad">
-
-<div class="track-name">
-DREAM PAD
-</div>
-
+<div class="track" data-track="pad">
+<div class="track-name">DREAM PAD</div>
 <script>
-for(let i=0;i<32;i++)
-document.write('<div class="cell"></div>');
+for(let i=0;i<64;i++) document.write('<div class="cell"></div>');
 </script>
-
 </div>
 
-
-<!-- MELODY -->
-
-<div
-class="track"
-data-type="melody">
-
-<div class="track-name">
-MEMORY MELODY
-</div>
-
+<div class="track" data-track="melody">
+<div class="track-name">MEMORY MELODY</div>
 <script>
-for(let i=0;i<32;i++)
-document.write('<div class="cell"></div>');
+for(let i=0;i<64;i++) document.write('<div class="cell"></div>');
 </script>
-
 </div>
 
-
-<!-- BELL -->
-
-<div
-class="track"
-data-type="bell">
-
-<div class="track-name">
-DISTANT BELL
-</div>
-
+<div class="track" data-track="bell">
+<div class="track-name">DISTANT BELL</div>
 <script>
-for(let i=0;i<32;i++)
-document.write('<div class="cell"></div>');
+for(let i=0;i<64;i++) document.write('<div class="cell"></div>');
 </script>
-
 </div>
 
-
-<!-- BASS -->
-
-<div
-class="track"
-data-type="bass">
-
-<div class="track-name">
-DEEP BASS
-</div>
-
+<div class="track" data-track="bass">
+<div class="track-name">DEEP BASS</div>
 <script>
-for(let i=0;i<32;i++)
-document.write('<div class="cell"></div>');
+for(let i=0;i<64;i++) document.write('<div class="cell"></div>');
 </script>
-
 </div>
 
-
-<!-- DRUM -->
-
-<div
-class="track"
-data-type="kick">
-
-<div class="track-name">
-SOFT KICK
-</div>
-
+<div class="track" data-track="kick">
+<div class="track-name">SOFT KICK</div>
 <script>
-for(let i=0;i<32;i++)
-document.write('<div class="cell"></div>');
+for(let i=0;i<64;i++) document.write('<div class="cell"></div>');
 </script>
-
 </div>
 
-
-<!-- ATMOSPHERE -->
-
-<div
-class="track"
-data-type="air">
-
-<div class="track-name">
-ATMOSPHERE
-</div>
-
+<div class="track" data-track="air">
+<div class="track-name">DREAM AIR</div>
 <script>
-for(let i=0;i<32;i++)
-document.write('<div class="cell"></div>');
+for(let i=0;i<64;i++) document.write('<div class="cell"></div>');
 </script>
-
 </div>
 
 </div>
-
-
-<!-- =========================
-     SONG SECTIONS
-========================= -->
 
 <div class="sections">
 
 <div class="section">
 <strong>INTRO</strong>
-empty space
+0:00
 </div>
 
 <div class="section">
 <strong>MEMORY</strong>
-soft melody
+0:38
 </div>
 
 <div class="section">
 <strong>DREAM</strong>
-full synths
+1:16
 </div>
 
 <div class="section">
-<strong>FLOAT</strong>
-bells
+<strong>BUILD</strong>
+1:54
 </div>
 
 <div class="section">
-<strong>VOID</strong>
-almost silent
+<strong>BREAK</strong>
+2:32
 </div>
 
 <div class="section">
-<strong>RETURN</strong>
-full arrangement
+<strong>CLIMAX</strong>
+3:10
 </div>
 
 <div class="section">
 <strong>FALL</strong>
-slow down
+3:48
 </div>
 
 <div class="section">
 <strong>OUTRO</strong>
-fade away
+4:26
 </div>
 
 </div>
 
-
-<div class="info">
-32 timeline sections · evolving arrangement · dreamcore atmosphere
+<div class="status" id="status">
+Press "Generate New Dream".
 </div>
 
 </div>
@@ -614,159 +367,146 @@ fade away
 
 <script>
 
-/* =====================================
-   AUDIO ENGINE
-===================================== */
+/* =====================================================
+   MUSIC DATA
+===================================================== */
 
-let ctx = null;
+const noteNumbers = {
+    C: 0,
+    "C#": 1,
+    D: 2,
+    Eb: 3,
+    E: 4,
+    F: 5,
+    "F#": 6,
+    G: 7,
+    Ab: 8,
+    A: 9,
+    Bb: 10,
+    B: 11
+};
 
+const frequencies = {};
+
+function frequency(note) {
+    return 440 * Math.pow(2,(note-69)/12);
+}
+
+const baseC4 = 60;
+
+function note(root, offset, octave = 4) {
+
+    const rootNumber =
+        noteNumbers[root] ?? 0;
+
+    return frequency(
+        baseC4 +
+        rootNumber +
+        offset +
+        (octave - 4) * 12
+    );
+}
+
+
+/* =====================================================
+   SCALE
+===================================================== */
+
+const minorScale = [
+    0,
+    2,
+    3,
+    5,
+    7,
+    8,
+    10
+];
+
+
+/* =====================================================
+   AUDIO
+===================================================== */
+
+let audio = null;
 let master = null;
-
 let reverb = null;
-
 let delay = null;
 
 let playing = false;
-
 let position = 0;
-
 let timer = null;
 
 
-/* =====================================
-   NOTES
-===================================== */
-
-const N = {
-
-C2:65.41,
-
-D2:73.42,
-
-Eb2:77.78,
-
-F2:87.31,
-
-G2:98,
-
-Bb2:116.54,
-
-C3:130.81,
-
-D3:146.83,
-
-Eb3:155.56,
-
-F3:174.61,
-
-G3:196,
-
-Bb3:233.08,
-
-C4:261.63,
-
-D4:293.66,
-
-Eb4:311.13,
-
-F4:349.23,
-
-G4:392,
-
-Bb4:466.16,
-
-C5:523.25,
-
-D5:587.33,
-
-Eb5:622.25,
-
-F5:698.46,
-
-G5:783.99,
-
-Bb5:932.33
-
-};
-
-
-/* =====================================
+/* =====================================================
    AUDIO SETUP
-===================================== */
+===================================================== */
 
 function setupAudio() {
 
-    if(ctx)
-        return;
+    if(audio) return;
 
-    ctx =
+    audio =
         new (
             window.AudioContext ||
             window.webkitAudioContext
         )();
 
-
     master =
-        ctx.createGain();
+        audio.createGain();
 
     master.gain.value = .65;
 
     master.connect(
-        ctx.destination
+        audio.destination
     );
 
 
     /* REVERB */
 
     reverb =
-        ctx.createConvolver();
+        audio.createConvolver();
 
     const length =
-        ctx.sampleRate * 4;
+        audio.sampleRate * 4;
 
     const buffer =
-        ctx.createBuffer(
+        audio.createBuffer(
             2,
             length,
-            ctx.sampleRate
+            audio.sampleRate
         );
 
-
-    for(
-        let channel = 0;
-        channel < 2;
-        channel++
-    ){
+    for(let c=0;c<2;c++){
 
         const data =
-            buffer.getChannelData(
-                channel
-            );
+            buffer.getChannelData(c);
 
-        for(
-            let i=0;
-            i<length;
-            i++
-        ){
+        for(let i=0;i<length;i++){
 
             data[i] =
-                (
-                    Math.random()*2-1
-                )
-                *
+                (Math.random()*2-1) *
                 Math.pow(
                     1-i/length,
                     3
                 );
 
         }
-
     }
 
     reverb.buffer =
         buffer;
 
+    const reverbGain =
+        audio.createGain();
+
+    reverbGain.gain.value =
+        .55;
+
     reverb.connect(
+        reverbGain
+    );
+
+    reverbGain.connect(
         master
     );
 
@@ -774,16 +514,16 @@ function setupAudio() {
     /* DELAY */
 
     delay =
-        ctx.createDelay(2);
+        audio.createDelay(2);
 
     delay.delayTime.value =
-        .38;
+        .42;
 
     const delayGain =
-        ctx.createGain();
+        audio.createGain();
 
     delayGain.gain.value =
-        .20;
+        .18;
 
     delay.connect(
         delayGain
@@ -792,120 +532,85 @@ function setupAudio() {
     delayGain.connect(
         master
     );
-
 }
 
 
-/* =====================================
-   MASTER VOLUME
-===================================== */
-
-document
-.getElementById("volume")
-.addEventListener(
-    "input",
-    e => {
-
-        if(master){
-
-            master.gain.value =
-                Number(e.target.value)
-                / 100;
-
-        }
-
-    }
-);
-
-
-/* =====================================
+/* =====================================================
    SYNTH
-===================================== */
+===================================================== */
 
 function synth(
-    frequency,
+    freq,
     waveform,
     volume,
     attack,
     release,
-    reverbAmount = .3,
-    delayAmount = .15
+    reverbAmount,
+    delayAmount
 ){
 
     const osc =
-        ctx.createOscillator();
+        audio.createOscillator();
 
     const gain =
-        ctx.createGain();
+        audio.createGain();
 
     osc.type =
         waveform;
 
     osc.frequency.value =
-        frequency;
+        freq;
 
 
     gain.gain.setValueAtTime(
         .001,
-        ctx.currentTime
+        audio.currentTime
     );
-
 
     gain.gain.linearRampToValueAtTime(
         volume,
-        ctx.currentTime + attack
+        audio.currentTime + attack
     );
-
 
     gain.gain.exponentialRampToValueAtTime(
         .001,
-        ctx.currentTime
-        +
-        attack
-        +
+        audio.currentTime +
+        attack +
         release
     );
 
 
-    osc.connect(
-        gain
-    );
+    osc.connect(gain);
 
-    gain.connect(
-        master
-    );
+    gain.connect(master);
 
 
-    if(reverbAmount > 0){
+    if(reverbAmount){
 
-        const rv =
-            ctx.createGain();
+        const send =
+            audio.createGain();
 
-        rv.gain.value =
+        send.gain.value =
             reverbAmount;
 
-        gain.connect(rv);
+        gain.connect(send);
 
-        rv.connect(
-            reverb
-        );
+        send.connect(reverb);
 
     }
 
 
-    if(delayAmount > 0){
+    if(delayAmount){
 
-        const dl =
-            ctx.createGain();
+        const send =
+            audio.createGain();
 
-        dl.gain.value =
+        send.gain.value =
             delayAmount;
 
-        gain.connect(dl);
+        gain.connect(send);
 
-        dl.connect(
-            delay
-        );
+        send.connect(delay);
 
     }
 
@@ -913,322 +618,345 @@ function synth(
     osc.start();
 
     osc.stop(
-        ctx.currentTime
-        +
-        attack
-        +
-        release
-        +
+        audio.currentTime +
+        attack +
+        release +
         .1
     );
+}
+
+
+/* =====================================================
+   CURRENT ROOT
+===================================================== */
+
+function getRoot() {
+
+    return document.getElementById("key").value;
 
 }
 
 
-/* =====================================
+/* =====================================================
+   CHORD PROGRESSION
+   i - VI - III - VII
+===================================================== */
+
+const chordProgression = [
+    0,
+    8,
+    3,
+    10
+];
+
+
+/* =====================================================
    PAD
-===================================== */
+===================================================== */
 
-function pad(section){
+function playPad(bar){
 
-    let chords = [
+    const root =
+        getRoot();
 
-        [
-            N.C4,
-            N.Eb4,
-            N.G4,
-            N.Bb4
-        ],
-
-        [
-            N.Eb4,
-            N.G4,
-            N.Bb4,
-            N.C5
-        ],
-
-        [
-            N.Bb3,
-            N.D4,
-            N.F4,
-            N.G4
-        ],
-
-        [
-            N.G3,
-            N.Bb3,
-            N.D4,
-            N.F4
-        ]
-
-    ];
-
-
-    const chord =
-        chords[
-            section % chords.length
+    const chordRoot =
+        chordProgression[
+            bar % 4
         ];
 
 
+    const chord = [
+        chordRoot,
+        chordRoot + 3,
+        chordRoot + 7,
+        chordRoot + 10
+    ];
+
+
     chord.forEach(
-        (note,index) => {
+        (offset,index) => {
 
             synth(
-                note,
-                index % 2
-                    ? "triangle"
-                    : "sine",
+                note(
+                    root,
+                    offset,
+                    4
+                ),
 
-                .045,
+                index % 2 === 0
+                    ? "sine"
+                    : "triangle",
 
-                .8,
+                .035,
 
-                4,
+                .7,
+
+                3.5,
 
                 .45,
 
-                .20
+                .2
             );
 
         }
     );
-
 }
 
 
-/* =====================================
+/* =====================================================
    MELODY
-===================================== */
+===================================================== */
 
-const melody = [
+function playMelody(step){
 
-N.C5,
-N.Eb5,
-N.G5,
-N.Bb4,
-N.G4,
-N.Eb5,
-N.D5,
-N.C5,
+    const root =
+        getRoot();
 
-N.Bb4,
-N.G4,
-N.Eb5,
-N.C5,
-N.D5,
-N.G5,
-N.Bb5,
-N.G5
+    const patterns = [
 
-];
+        [7,5,3,5,7,10,8,5],
+
+        [3,5,7,10,8,7,5,3],
+
+        [10,8,7,5,7,8,10,12],
+
+        [7,8,10,8,7,5,3,5]
+
+    ];
 
 
-function playMelody(index){
-
-    let note =
-        melody[
-            index % melody.length
+    const pattern =
+        patterns[
+            Math.floor(step / 8) % 4
         ];
 
 
+    const degree =
+        pattern[
+            step % 8
+        ];
+
+
+    const scaleOffset =
+        minorScale[
+            degree % 7
+        ] +
+        Math.floor(degree / 7) * 12;
+
+
     synth(
-        note,
-        index % 5 === 0
+        note(
+            root,
+            scaleOffset,
+            5
+        ),
+
+        step % 6 === 0
             ? "sawtooth"
             : "triangle",
 
-        .09,
+        .07,
 
         .04,
 
-        .9,
+        .75,
 
-        .5,
+        .55,
 
         .25
     );
-
 }
 
 
-/* =====================================
+/* =====================================================
    BELL
-===================================== */
+===================================================== */
 
-function bell(index){
+function playBell(step){
 
-    const notes = [
+    const root =
+        getRoot();
 
-        N.G5,
-        N.Eb5,
-        N.Bb5,
-        N.G5,
-        N.C5,
-        N.Eb5,
-        N.D5,
-        N.G5
-
+    const bellPattern = [
+        7,
+        10,
+        12,
+        8,
+        5,
+        10,
+        7,
+        3
     ];
 
 
-    const note =
-        notes[
-            index % notes.length
+    const degree =
+        bellPattern[
+            step % 8
+        ];
+
+
+    const scaleOffset =
+        minorScale[
+            degree % 7
+        ] +
+        Math.floor(degree / 7) * 12;
+
+
+    synth(
+        note(
+            root,
+            scaleOffset,
+            5
+        ),
+
+        "sine",
+
+        .12,
+
+        .01,
+
+        3,
+
+        .7,
+
+        .4
+    );
+
+
+    synth(
+        note(
+            root,
+            scaleOffset,
+            6
+        ),
+
+        "sine",
+
+        .025,
+
+        .01,
+
+        2,
+
+        .6,
+
+        .35
+    );
+}
+
+
+/* =====================================================
+   BASS
+===================================================== */
+
+function playBass(bar){
+
+    const root =
+        getRoot();
+
+    const roots = [
+        0,
+        8,
+        3,
+        10
+    ];
+
+
+    const offset =
+        roots[
+            bar % 4
         ];
 
 
     synth(
-        note,
-        "sine",
-        .11,
-        .01,
-        3.2,
-        .65,
-        .35
-    );
-
-
-    synth(
-        note * 2,
-        "sine",
-        .025,
-        .01,
-        2,
-        .5,
-        .3
-    );
-
-}
-
-
-/* =====================================
-   BASS
-===================================== */
-
-function bass(index){
-
-    const bassNotes = [
-
-        N.C2,
-        N.C2,
-        N.G2,
-        N.G2,
-
-        N.Eb2,
-        N.Eb2,
-        N.Bb2,
-        N.Bb2
-
-    ];
-
-
-    synth(
-        bassNotes[
-            index % 8
-        ],
+        note(
+            root,
+            offset,
+            2
+        ),
 
         "sine",
 
-        .16,
+        .18,
 
         .04,
 
         .7,
 
-        .1,
+        .08,
 
         .15
     );
-
 }
 
 
-/* =====================================
+/* =====================================================
    KICK
-===================================== */
+===================================================== */
 
-function kick(){
+function playKick(){
 
     const osc =
-        ctx.createOscillator();
+        audio.createOscillator();
 
     const gain =
-        ctx.createGain();
-
+        audio.createGain();
 
     osc.type =
         "sine";
 
-
     osc.frequency.setValueAtTime(
-        115,
-        ctx.currentTime
+        110,
+        audio.currentTime
     );
-
 
     osc.frequency.exponentialRampToValueAtTime(
         42,
-        ctx.currentTime + .3
+        audio.currentTime + .3
     );
-
 
     gain.gain.setValueAtTime(
-        .24,
-        ctx.currentTime
+        .22,
+        audio.currentTime
     );
-
 
     gain.gain.exponentialRampToValueAtTime(
         .001,
-        ctx.currentTime + .4
+        audio.currentTime + .4
     );
 
+    osc.connect(gain);
 
-    osc.connect(
-        gain
-    );
-
-    gain.connect(
-        master
-    );
-
+    gain.connect(master);
 
     osc.start();
 
     osc.stop(
-        ctx.currentTime + .45
+        audio.currentTime + .45
     );
-
 }
 
 
-/* =====================================
-   ATMOSPHERE
-===================================== */
+/* =====================================================
+   AIR
+===================================================== */
 
-function atmosphere(){
+function playAir(){
 
     const length =
-        ctx.sampleRate * 3;
-
+        audio.sampleRate * 3;
 
     const buffer =
-        ctx.createBuffer(
+        audio.createBuffer(
             1,
             length,
-            ctx.sampleRate
+            audio.sampleRate
         );
-
 
     const data =
         buffer.getChannelData(0);
 
-
-    for(
-        let i=0;
-        i<length;
-        i++
-    ){
+    for(let i=0;i<length;i++){
 
         data[i] =
             Math.random()*2-1;
@@ -1236,21 +964,17 @@ function atmosphere(){
     }
 
 
-    const noise =
-        ctx.createBufferSource();
-
+    const source =
+        audio.createBufferSource();
 
     const filter =
-        ctx.createBiquadFilter();
-
+        audio.createBiquadFilter();
 
     const gain =
-        ctx.createGain();
+        audio.createGain();
 
-
-    noise.buffer =
+    source.buffer =
         buffer;
-
 
     filter.type =
         "bandpass";
@@ -1258,124 +982,159 @@ function atmosphere(){
     filter.frequency.value =
         700;
 
+    filter.Q.value =
+        .4;
 
     gain.gain.setValueAtTime(
-        .035,
-        ctx.currentTime
+        .025,
+        audio.currentTime
     );
-
 
     gain.gain.exponentialRampToValueAtTime(
         .001,
-        ctx.currentTime + 3
+        audio.currentTime + 3
     );
 
+    source.connect(filter);
 
-    noise.connect(
-        filter
-    );
+    filter.connect(gain);
 
-    filter.connect(
-        gain
-    );
+    gain.connect(reverb);
 
-    gain.connect(
-        reverb
-    );
-
-
-    noise.start();
-
+    source.start();
 }
 
 
-/* =====================================
-   PLAY TRACK
-===================================== */
+/* =====================================================
+   GENERATOR
+===================================================== */
 
-function playTrack(
-    type,
-    position
-){
+function generateSong(){
 
-    setupAudio();
+    stop();
+
+    clearSong();
 
 
-    if(type === "pad")
-        pad(
-            Math.floor(position / 4)
+    const tracks =
+        document.querySelectorAll(
+            ".track"
         );
 
 
-    if(type === "melody")
-        playMelody(
-            position
-        );
+    const sections = [
 
+        /* INTRO */
 
-    if(type === "bell")
-        bell(
-            position
-        );
+        {
+            start: 0,
+            end: 8,
+            pad: .5,
+            melody: .0,
+            bell: .1,
+            bass: .0,
+            kick: .0,
+            air: .7
+        },
 
+        /* MEMORY */
 
-    if(type === "bass")
-        bass(
-            position
-        );
+        {
+            start: 8,
+            end: 16,
+            pad: .8,
+            melody: .45,
+            bell: .25,
+            bass: .25,
+            kick: .0,
+            air: .5
+        },
 
+        /* DREAM */
 
-    if(type === "kick")
-        kick();
+        {
+            start: 16,
+            end: 24,
+            pad: 1,
+            melody: .7,
+            bell: .35,
+            bass: .55,
+            kick: .25,
+            air: .45
+        },
 
+        /* BUILD */
 
-    if(type === "air")
-        atmosphere();
+        {
+            start: 24,
+            end: 32,
+            pad: 1,
+            melody: .8,
+            bell: .5,
+            bass: .7,
+            kick: .45,
+            air: .35
+        },
 
-}
+        /* BREAKDOWN */
 
+        {
+            start: 32,
+            end: 40,
+            pad: .45,
+            melody: .25,
+            bell: .5,
+            bass: .0,
+            kick: .0,
+            air: .8
+        },
 
-/* =====================================
-   TIMELINE CLICK
-===================================== */
+        /* CLIMAX */
 
-document
-.querySelectorAll(".cell")
-.forEach(cell => {
+        {
+            start: 40,
+            end: 48,
+            pad: 1,
+            melody: .9,
+            bell: .6,
+            bass: .8,
+            kick: .55,
+            air: .4
+        },
 
-    cell.addEventListener(
-        "click",
-        () => {
+        /* FALL */
 
-            cell.classList.toggle(
-                "active"
-            );
+        {
+            start: 48,
+            end: 56,
+            pad: .75,
+            melody: .45,
+            bell: .35,
+            bass: .35,
+            kick: .15,
+            air: .6
+        },
 
+        /* OUTRO */
+
+        {
+            start: 56,
+            end: 64,
+            pad: .5,
+            melody: .15,
+            bell: .15,
+            bass: .0,
+            kick: .0,
+            air: .8
         }
-    );
 
-});
-
-
-/* =====================================
-   PLAY POSITION
-===================================== */
-
-function playPosition(){
-
-    document
-    .querySelectorAll(".playing")
-    .forEach(
-        e =>
-        e.classList.remove(
-            "playing"
-        )
-    );
+    ];
 
 
-    document
-    .querySelectorAll(".track")
-    .forEach(track => {
+    tracks.forEach(track => {
+
+        const type =
+            track.dataset.track;
 
         const cells =
             track.querySelectorAll(
@@ -1383,9 +1142,180 @@ function playPosition(){
             );
 
 
+        sections.forEach(section => {
+
+            for(
+                let i =
+                    section.start;
+                i <
+                    section.end;
+                i++
+            ){
+
+                let probability =
+                    section[type];
+
+
+                /*
+                    Melody gets musical
+                    rhythmic variation.
+                */
+
+                if(type === "melody"){
+
+                    const local =
+                        i -
+                        section.start;
+
+                    probability *=
+                        local % 2 === 0
+                            ? 1
+                            : .55;
+
+                }
+
+
+                /*
+                    Bells don't play
+                    constantly.
+                */
+
+                if(type === "bell"){
+
+                    const local =
+                        i -
+                        section.start;
+
+                    probability *=
+                        local % 4 === 0
+                            ? 1
+                            : .18;
+
+                }
+
+
+                /*
+                    Bass follows bars.
+                */
+
+                if(type === "bass"){
+
+                    probability *=
+                        i % 4 === 0
+                            ? 1
+                            : .2;
+
+                }
+
+
+                /*
+                    Pads are long chords.
+                */
+
+                if(type === "pad"){
+
+                    probability =
+                        i % 4 === 0
+                            ? probability
+                            : 0;
+
+                }
+
+
+                /*
+                    Kick pattern.
+                */
+
+                if(type === "kick"){
+
+                    const beat =
+                        i % 4;
+
+                    probability =
+                        beat === 0
+                            ? probability
+                            : .05;
+
+                }
+
+
+                if(
+                    Math.random() <
+                    probability
+                ){
+
+                    cells[i]
+                        .classList
+                        .add("active");
+
+                }
+
+            }
+
+        });
+
+    });
+
+
+    document
+    .getElementById("status")
+    .textContent =
+        "New dream generated — press Play.";
+
+}
+
+
+/* =====================================================
+   CLEAR
+===================================================== */
+
+function clearSong(){
+
+    document
+    .querySelectorAll(
+        ".cell.active"
+    )
+    .forEach(
+        cell =>
+        cell.classList.remove(
+            "active"
+        )
+    );
+
+}
+
+
+/* =====================================================
+   PLAY POSITION
+===================================================== */
+
+function playPosition(){
+
+    document
+    .querySelectorAll(
+        ".playing"
+    )
+    .forEach(
+        cell =>
+        cell.classList.remove(
+            "playing"
+        )
+    );
+
+
+    document
+    .querySelectorAll(
+        ".track"
+    )
+    .forEach(track => {
+
+        const cells =
+            track.querySelectorAll(
+                ".cell"
+            );
+
         const cell =
             cells[position];
-
 
         cell.classList.add(
             "playing"
@@ -1393,41 +1323,68 @@ function playPosition(){
 
 
         if(
-            cell.classList.contains(
+            !cell.classList.contains(
                 "active"
             )
-        ){
+        )
+            return;
 
-            playTrack(
-                track.dataset.type,
+
+        const type =
+            track.dataset.track;
+
+
+        if(type === "pad")
+            playPad(
+                Math.floor(position / 4)
+            );
+
+
+        if(type === "melody")
+            playMelody(
                 position
             );
 
-        }
+
+        if(type === "bell")
+            playBell(
+                position
+            );
+
+
+        if(type === "bass")
+            playBass(
+                Math.floor(position / 4)
+            );
+
+
+        if(type === "kick")
+            playKick();
+
+
+        if(type === "air")
+            playAir();
 
     });
 
 
     position++;
 
-    if(position >= 32){
-
+    if(position >= 64)
         position = 0;
-
-    }
 
 }
 
 
-/* =====================================
+/* =====================================================
    START
-===================================== */
+===================================================== */
 
 function start(){
 
     setupAudio();
 
-    ctx.resume();
+    audio.resume();
 
     playing = true;
 
@@ -1451,11 +1408,6 @@ function start(){
         );
 
 
-    /*
-        Each timeline cell is
-        approximately one beat.
-    */
-
     const interval =
         60000 / bpm;
 
@@ -1469,9 +1421,9 @@ function start(){
 }
 
 
-/* =====================================
+/* =====================================================
    STOP
-===================================== */
+===================================================== */
 
 function stop(){
 
@@ -1489,8 +1441,8 @@ function stop(){
         ".playing"
     )
     .forEach(
-        e =>
-        e.classList.remove(
+        cell =>
+        cell.classList.remove(
             "playing"
         )
     );
@@ -1499,14 +1451,22 @@ function stop(){
     document
     .getElementById("play")
     .textContent =
-        "▶ Play Song";
+        "▶ Play";
 
 }
 
 
-/* =====================================
-   PLAY
-===================================== */
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+document
+.getElementById("generate")
+.addEventListener(
+    "click",
+    generateSong
+);
+
 
 document
 .getElementById("play")
@@ -1524,196 +1484,28 @@ document
 );
 
 
-/* =====================================
-   CLEAR
-===================================== */
-
 document
 .getElementById("clear")
 .addEventListener(
     "click",
     () => {
 
-        document
-        .querySelectorAll(
-            ".cell.active"
-        )
-        .forEach(
-            cell =>
-            cell.classList.remove(
-                "active"
-            )
-        );
-
-    }
-);
-
-
-/* =====================================
-   GENERATE DREAM
-===================================== */
-
-document
-.getElementById("generate")
-.addEventListener(
-    "click",
-    () => {
-
         stop();
 
+        clearSong();
 
         document
-        .querySelectorAll(
-            ".cell.active"
-        )
-        .forEach(
-            cell =>
-            cell.classList.remove(
-                "active"
-            )
-        );
-
-
-        const tracks =
-            document.querySelectorAll(
-                ".track"
-            );
-
-
-        tracks.forEach(
-            track => {
-
-                const type =
-                    track.dataset.type;
-
-                const cells =
-                    track.querySelectorAll(
-                        ".cell"
-                    );
-
-
-                cells.forEach(
-                    (cell,i) => {
-
-                        let active =
-                            false;
-
-
-                        /* PAD */
-
-                        if(
-                            type === "pad"
-                        ){
-
-                            active =
-                                i % 4 === 0
-                                &&
-                                Math.random()
-                                > .15;
-
-                        }
-
-
-                        /* MELODY */
-
-                        if(
-                            type === "melody"
-                        ){
-
-                            active =
-                                Math.random()
-                                > .55;
-
-                        }
-
-
-                        /* BELL */
-
-                        if(
-                            type === "bell"
-                        ){
-
-                            active =
-                                (
-                                    i % 8 === 3
-                                    ||
-                                    i % 8 === 7
-                                )
-                                &&
-                                Math.random()
-                                > .2;
-
-                        }
-
-
-                        /* BASS */
-
-                        if(
-                            type === "bass"
-                        ){
-
-                            active =
-                                i % 4 === 0
-                                &&
-                                Math.random()
-                                > .1;
-
-                        }
-
-
-                        /* KICK */
-
-                        if(
-                            type === "kick"
-                        ){
-
-                            active =
-                                (
-                                    i % 8 === 0
-                                )
-                                &&
-                                Math.random()
-                                > .15;
-
-                        }
-
-
-                        /* AIR */
-
-                        if(
-                            type === "air"
-                        ){
-
-                            active =
-                                Math.random()
-                                > .82;
-
-                        }
-
-
-                        if(active){
-
-                            cell
-                            .classList
-                            .add(
-                                "active"
-                            );
-
-                        }
-
-                    }
-                );
-
-            }
-        );
+        .getElementById("status")
+        .textContent =
+            "Song cleared.";
 
     }
 );
 
 
-/* =====================================
+/* =====================================================
    BPM
-===================================== */
+===================================================== */
 
 document
 .getElementById("bpm")
@@ -1737,6 +1529,33 @@ document
 
     }
 );
+
+
+/* =====================================================
+   KEY
+===================================================== */
+
+document
+.getElementById("key")
+.addEventListener(
+    "change",
+    e => {
+
+        document
+        .getElementById("keyInfo")
+        .textContent =
+            e.target.value +
+            " minor";
+
+    }
+);
+
+
+/* =====================================================
+   INITIAL GENERATION
+===================================================== */
+
+generateSong();
 
 </script>
 
